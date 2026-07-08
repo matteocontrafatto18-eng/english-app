@@ -1,0 +1,394 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #f6f3ec;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      #e3ddd0 31px,
+      #e3ddd0 32px
+    ),
+    #f6f3ec;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.loading-message {
+  color: #0a1f3d;
+  font-family: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  padding: 32px;
+}
+
+.trainer-shell {
+  color: #0a1f3d;
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.trainer-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.trainer-header {
+  border-bottom: 2.5px solid #0a1f3d;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+}
+
+.trainer-kicker,
+.trainer-controls,
+.trainer-meta,
+.trainer-footer,
+.button-ghost,
+.segment-control button,
+.trainer-controls select,
+.grade-actions button,
+.trainer-nav button {
+  font-family: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.trainer-kicker {
+  align-items: baseline;
+  color: #b85a1c;
+  display: flex;
+  font-size: 11px;
+  justify-content: space-between;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.trainer-header h1 {
+  color: #0a1f3d;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.02;
+  margin: 6px 0 2px;
+}
+
+.trainer-header p {
+  color: #33486b;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.trainer-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+
+.segment-control {
+  border: 2px solid #0a1f3d;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.segment-control button,
+.trainer-controls select,
+.button-ghost {
+  background: #fffdf8;
+  border: 0;
+  color: #0a1f3d;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.segment-control button {
+  border-right: 2px solid #0a1f3d;
+  letter-spacing: 0.04em;
+  padding: 8px 12px;
+}
+
+.segment-control button:last-child {
+  border-right: 0;
+}
+
+.segment-control button[aria-pressed="true"] {
+  background: #0a1f3d;
+  color: #f6f3ec;
+}
+
+.trainer-controls select,
+.button-ghost {
+  border: 2px solid #0a1f3d;
+  padding: 8px 10px;
+}
+
+.button-ghost:hover,
+.trainer-nav button:hover {
+  background: #0a1f3d;
+  color: #f6f3ec;
+}
+
+.control-spacer {
+  flex: 1;
+}
+
+.trainer-meta {
+  align-items: center;
+  color: #33486b;
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+  margin: 6px 2px 14px;
+}
+
+.tally {
+  display: flex;
+  gap: 14px;
+}
+
+.good {
+  color: #1f8a70;
+}
+
+.bad {
+  color: #c0392b;
+}
+
+.trainer-card {
+  align-items: center;
+  background: #fffdf8;
+  border: 2.5px solid #0a1f3d;
+  box-shadow: 7px 7px 0 #0a1f3d;
+  color: #0a1f3d;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 300px;
+  padding: 34px 28px 30px;
+  position: relative;
+  text-align: center;
+  transition: transform 0.06s ease;
+  width: 100%;
+}
+
+.trainer-card:active {
+  transform: translate(2px, 2px);
+}
+
+.card-tag,
+.card-lang,
+.flip-hint {
+  font-family: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-tag {
+  color: #b85a1c;
+  left: 16px;
+  position: absolute;
+  top: 12px;
+}
+
+.card-lang {
+  color: #1f8a70;
+  position: absolute;
+  right: 16px;
+  top: 12px;
+}
+
+.prompt {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  border-top: 1.5px dashed #e3ddd0;
+  margin-top: 18px;
+  padding-top: 18px;
+  width: 100%;
+}
+
+.answer strong {
+  color: #b85a1c;
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.answer em {
+  color: #33486b;
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.flip-hint {
+  bottom: 12px;
+  color: #33486b;
+  left: 0;
+  opacity: 0.7;
+  position: absolute;
+  right: 0;
+}
+
+.grade-actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+}
+
+.grade-actions button {
+  background: #fffdf8;
+  border: 2.5px solid #0a1f3d;
+  box-shadow: 4px 4px 0 #0a1f3d;
+  color: #0a1f3d;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 15px;
+  text-transform: uppercase;
+}
+
+.grade-actions .know:hover {
+  background: #1f8a70;
+  border-color: #1f8a70;
+  box-shadow: 4px 4px 0 #b85a1c;
+  color: #fff;
+}
+
+.grade-actions .miss:hover {
+  background: #c0392b;
+  border-color: #c0392b;
+  box-shadow: 4px 4px 0 #7d2419;
+  color: #fff;
+}
+
+.trainer-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.trainer-nav button {
+  background: #fffdf8;
+  border: 2px solid #0a1f3d;
+  color: #0a1f3d;
+  cursor: pointer;
+  flex: 1;
+  font-size: 12px;
+  padding: 10px;
+}
+
+.trainer-nav button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.done-card {
+  cursor: default;
+}
+
+.done-card h2 {
+  color: #0a1f3d;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.done-card p {
+  color: #33486b;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.trainer-footer {
+  align-items: center;
+  color: #33486b;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 10px 16px;
+  justify-content: center;
+  line-height: 1.7;
+  margin-top: 26px;
+  text-align: center;
+}
+
+.trainer-footer button {
+  background: transparent;
+  border: 0;
+  color: #b85a1c;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid #1f8a70;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .app-layout {
+    display: block;
+  }
+
+  .trainer-shell {
+    padding: 18px 12px 48px;
+  }
+
+  .trainer-header h1 {
+    font-size: 27px;
+  }
+
+  .prompt {
+    font-size: 26px;
+  }
+
+  .answer strong {
+    font-size: 22px;
+  }
+
+  .trainer-card {
+    box-shadow: 5px 5px 0 #0a1f3d;
+    min-height: 270px;
+  }
+
+  .control-spacer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
